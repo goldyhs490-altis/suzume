@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Aurora: Good Night, Bhagyashri Ji</title>
+    <audio id="bg-music" loop>
+        <source src="Suzume.mp3" type="audio/mp3">
+        Your browser does not support the audio element.
+    </audio>
+
+    <style>
+        /* CSS CODE STARTS HERE */
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;700&family=Great+Vibes&display=swap');
+        
+        body {
+            margin: 0;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            height: 100vh;
+            background-color: #030a13;
+            font-family: 'Montserrat', sans-serif;
+            color: #fff;
+            perspective: 1000px;
+        }
+
+        /* --- New Glowing Heart Button Style (Control Center) --- */
+        #play-button {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 50;
+            background: none;
+            border: none;
+            font-size: 80px;
+            color: #ff3366; /* Bright Pink Heart */
+            cursor: pointer;
+            text-shadow: 0 0 15px rgba(255, 51, 102, 0.9);
+            animation: heart-pulse 1.5s infinite alternate;
+            transition: opacity 0.5s ease-out;
+        }
+
+        /* --- Full Screen Aurora Effect (Layer 1 - Deep Background) --- */
+        .aurora-sky {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at bottom, #0e1e36 0%, #030a13 100%);
+            z-index: 1;
+            transition: transform 0.2s ease-out;
+        }
+
+        .aurora-bands {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 200%;
+            height: 100%;
+            filter: blur(50px);
+            opacity: 0.8;
+            animation: aurora-move 40s linear infinite;
+        }
+
+        .band {
+            position: absolute;
+            width: 20%;
+            height: 100%;
+            opacity: 0.8;
+        }
+
+        .band-1 { background: #3c9d81; top: 10%; left: 0%; transform: skewX(-20deg); animation: band-pulse 6s infinite alternate; }
+        .band-2 { background: #62c3b2; top: 30%; left: 25%; transform: skewX(10deg); animation: band-pulse 7s infinite alternate 1s; }
+        .band-3 { background: #7ab3c7; top: 50%; left: 50%; transform: skewX(-35deg); animation: band-pulse 8s infinite alternate 2s; }
+        .band-4 { background: #5a7b8f; top: 20%; left: 75%; transform: skewX(15deg); animation: band-pulse 5s infinite alternate 3s; }
+
+        /* --- Twinkling Stars (Layer 2) --- */
+        .star-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+        }
+
+        .twinkle-star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+            animation: star-twinkle 1.5s ease-in-out infinite alternate;
+        }
+
+        /* --- Falling Snow Layer (Layer 3) --- */
+        .snow-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .snowflake {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            opacity: 0;
+            animation: fall linear infinite;
+        }
+
+        /* --- Foreground: Landscape (Layer 4) --- */
+        .landscape {
+            position: fixed;
+            bottom: 0;
+            width: 150%;
+            height: 25%;
+            background-color: #0d0c1d; 
+            border-radius: 50% / 100% 100% 0 0;
+            z-index: 6;
+            transition: transform 0.2s ease-out;
+        }
+        
+        /* --- Message Card (Layer 5 - Closest to user) --- */
+        .message-card {
+            z-index: 10;
+            width: 350px;
+            padding: 30px;
+            margin-bottom: 50px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            text-align: center;
+            box-shadow: 0 0 40px rgba(98, 195, 178, 0.5), 0 10px 30px rgba(0, 0, 0, 0.7);
+            transition: all 0.3s ease;
+            opacity: 0; /* Hidden by default */
+            visibility: hidden; /* Hidden by default */
+            transition: opacity 1s ease-in-out, visibility 1s;
+        }
+
+        .message-card.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .message-card:hover {
+            transform: scale(1.03) translateY(-10px);
+        }
+
+        .heading {
+            font-family: 'Great Vibes', cursive;
+            font-size: 38px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px #ffeb3b;
+        }
+
+        /* --- Interactive Element & Signature Styles --- */
+        #wish-button {
+            background-color: #62c3b2;
+            color: #030a13;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+
+        #wish-button:hover {
+            background-color: #3c9d81;
+            color: white;
+            box-shadow: 0 0 15px #ffeb3b;
+        }
+
+        #hidden-wish {
+            margin-top: 20px;
+            color: #ffeb3b;
+            font-style: italic;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .signature {
+            font-family: 'Great Vibes', cursive;
+            font-size: 24px;
+            color: #ffeb3b;
+            margin-top: 20px;
+        }
+
+
+        /* --- Keyframe Animations --- */
+        @keyframes aurora-move {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        @keyframes band-pulse {
+            0% { transform: scaleY(0.8); opacity: 0.7; }
+            50% { transform: scaleY(1.2); opacity: 1; }
+            100% { transform: scaleY(0.8); opacity: 0.7; }
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh); opacity: 1; }
+            100% { transform: translateY(100vh); opacity: 0; }
+        }
+        
+        @keyframes star-twinkle {
+            0% { opacity: 0.5; box-shadow: 0 0 5px rgba(255, 255, 255, 0.8); }
+            50% { opacity: 1; box-shadow: 0 0 8px #fff; }
+            100% { opacity: 0.5; box-shadow: 0 0 5px rgba(255, 255, 255, 0.8); }
+        }
+        
+        @keyframes heart-pulse {
+            0% { transform: translate(-50%, -50%) scale(1); text-shadow: 0 0 10px rgba(255, 51, 102, 0.7); }
+            100% { transform: translate(-50%, -50%) scale(1.1); text-shadow: 0 0 20px rgba(255, 51, 102, 1); }
+        }
+
+        /* CSS CODE ENDS HERE */
+    </style>
+</head>
+<body>
+    <button id="play-button">
+        💖
+    </button>
+
+    <div class="aurora-sky" id="aurora-sky">
+        <div class="star-container" id="star-container"></div>
+        <div class="aurora-bands">
+            <div class="band band-1"></div>
+            <div class="band band-2"></div>
+            <div class="band band-3"></div>
+            <div class="band band-4"></div>
+        </div>
+    </div>
+    
+    <div class="snow-layer" id="snow-container"></div>
+
+    <div class="landscape" id="landscape"></div>
+
+    <div class="message-card">
+        <p class="heading">Good Night, Bhagyashri Ji 💖</p>
+        
+        <p class="message">
+            **May your dreams be as bright and magical** as the Northern Lights. <br>
+            Let the universe paint your sleep with shades of peace and joy.
+            <br>
+            <span style="font-size: 14px; opacity: 0.8; display: block; margin-top: 10px;">
+                Rest well and recharge your beautiful energy.
+            </span>
+        </p>
+
+        <button id="wish-button">Catch a Falling Light</button>
+        <p id="hidden-wish">You are the brightest light in the night sky!</p>
+        
+        <p class="signature" id="dynamic-signature"></p>
+    </div>
+
+    <script>
+        // JAVASCRIPT CODE STARTS HERE
+        
+        // 1. Music and Card Visibility Control (New Logic)
+        const music = document.getElementById('bg-music');
+        const playButton = document.getElementById('play-button');
+        const messageCard = document.querySelector('.message-card');
+        
+        playButton.addEventListener('click', () => {
+            // 1. Play Music
+            music.play().catch(error => {
+                console.log("Autoplay blocked. User interaction required.");
+                // If it fails, the user has interacted, so we show the card anyway.
+            });
+            
+            // 2. Show Card
+            messageCard.classList.add('show');
+            
+            // 3. Hide Heart Button
+            playButton.style.opacity = '0';
+            setTimeout(() => {
+                playButton.style.display = 'none';
+            }, 500); // Wait for the transition to finish
+            
+            // 4. Initialize dynamic signature after the card is shown
+            setupDynamicSignature();
+        });
+        
+        function setupDynamicSignature() {
+            let senderName = localStorage.getItem('bhagyashri_sender_name');
+            if (!senderName) {
+                // Prompt user for name only the first time
+                senderName = prompt("Please enter your name for the signature:");
+                if (senderName) {
+                    localStorage.setItem('bhagyashri_sender_name', senderName);
+                } else {
+                    senderName = "Your Well-Wisher";
+                }
+            }
+            document.getElementById('dynamic-signature').innerText = `- ${senderName}`;
+        }
+        
+        // 2. Parallax Effect 
+        const auroraSky = document.getElementById('aurora-sky');
+        const landscape = document.getElementById('landscape');
+        
+        document.body.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth - 0.5;
+            const y = e.clientY / window.innerHeight - 0.5;
+            
+            // Background moves slightly (slower speed = depth)
+            auroraSky.style.transform = `translate(${-x * 50}px, ${-y * 30}px) perspective(1000px)`;
+            
+            // Landscape moves more (faster speed = closer)
+            landscape.style.transform = `translateX(-15%) translate(${-x * 100}px, ${-y * 50}px)`;
+        });
+
+
+        // 3. Twinkling Stars Generation
+        function generateTwinklingStars() {
+            const starContainer = document.getElementById('star-container');
+            const numStars = 70; // Stars to generate
+
+            for (let i = 0; i < numStars; i++) {
+                const star = document.createElement('div');
+                star.classList.add('twinkle-star');
+                
+                star.style.left = `${Math.random() * 100}vw`;
+                star.style.top = `${Math.random() * 80}vh`; /* Keep stars mostly above landscape */
+                
+                // Randomize animation start/duration for unique twinkling
+                star.style.animationDelay = `-${Math.random() * 5}s`;
+                star.style.animationDuration = `${Math.random() * 1.5 + 1}s`;
+
+                starContainer.appendChild(star);
+            }
+        }
+        generateTwinklingStars();
+
+        // 4. Interactive Wish Button
+        document.getElementById('wish-button').addEventListener('click', function() {
+            const hiddenWish = document.getElementById('hidden-wish');
+            hiddenWish.style.opacity = '1';
+            
+            setTimeout(() => {
+                hiddenWish.style.opacity = '0';
+            }, 3000);
+            
+            const card = document.querySelector('.message-card');
+            card.style.boxShadow = '0 0 40px #ffeb3b, 0 10px 30px rgba(0, 0, 0, 0.7)';
+            setTimeout(() => {
+                card.style.boxShadow = '0 0 40px rgba(98, 195, 178, 0.5), 0 10px 30px rgba(0, 0, 0, 0.7)';
+            }, 500);
+        });
+        
+        // 5. Falling Snow Generation
+        function createSnowflake() {
+            const snow = document.createElement('div');
+            snow.classList.add('snowflake');
+            
+            const size = Math.random() * 3 + 2;
+            snow.style.width = snow.style.height = `${size}px`;
+            snow.style.left = `${Math.random() * 100}vw`;
+            
+            const duration = Math.random() * 15 + 10;
+            snow.style.animationDuration = `${duration}s`;
+            snow.style.animationDelay = `-${Math.random() * 15}s`;
+
+            document.getElementById('snow-container').appendChild(snow);
+            snow.addEventListener('animationend', () => snow.remove());
+        }
+
+        for (let i = 0; i < 50; i++) {
+            createSnowflake();
+        }
+        setInterval(createSnowflake, 500);
+
+        // JAVASCRIPT CODE ENDS HERE
+    </script>
+</body>
+</html>
